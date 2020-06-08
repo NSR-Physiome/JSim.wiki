@@ -18,6 +18,7 @@ This page describes how JSim source code is structured, and how to build a JSim 
 Building on the following platforms:
 * [Building JSim on linux](https://github.com/NSR-Physiome/JSim/wiki/Building-JSim-from-source#building-jsim-on-linux)
 * [Building JSim on MacOS](https://github.com/NSR-Physiome/JSim/wiki/Building-JSim-from-source#building-jsim-on-apple-macos)
+* [Building JSim on MS Windows](https://github.com/NSR-Physiome/JSim/wiki/Building-JSim-from-source#building-jsim-on-ms-windows)
 
 # Building JSim on linux
 1.  Perform the following in a Bash shell.
