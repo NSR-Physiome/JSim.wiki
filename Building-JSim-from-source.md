@@ -122,3 +122,10 @@ Binary distribution may be created for all 3 supported platforms (Windows, MacIn
 
 
 # Running the JSim verify suite
+$JSIMSRC/verify contains various regression tests of JSim computational functionality. These regressions tests are fairly exact for Linux builds, and somewhat less exact for other architectures. The fpack, xsim and xfunc tests are not currently supported under Windows. Run the suite as follows:
+
+Perform the following in a Bash shell.
+1.  run ". jsverify.env DIST" where DIST is either "src" for the JSim source build or a home directory for a JSim binary distribution.
+2.  cd $JSIMSRC/verify
+3.  Execute "runall [SWITCHES] [DIRS]" where DIRS is a list of subdirectories to verify. If DIRS is empty, all subdirectories are verified. If DIRS is the special value "win64" (which is not a subdirectory), all subdirectories except fpack, xfunc and xsim are verified.
+4.  The results of runall are saved in "log" and echoed to the screen. Examine the runall script for further details.
