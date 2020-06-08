@@ -33,5 +33,38 @@ This page describes how JSim source code is structured, and how to build a JSim 
 
 
 # Building JSim on Apple MacOS
+Building JSim on MacOS is largely similar to building on Linux. These instructions pertain to MacOS High Sierra (10.13.x)
+
+1.  Install Xcode from the App store. Specifically, install the Xcode Command line tools. JSim needs the gcc/c++ compiler to build native code.
+2.  JSim also requires gfortran for some of the fortran based native code. A gfortran installer can be found on this site (MacOS gfortran binaries). Version 6.3 for MacOS 10.12 was compatible with MacOS 10.13.6. More information on gfortran can be found here.
+3.  Open the MacOS Terminal application and perform the following in a Bash shell.
+4.  Use ‘cd’ and ‘ls’ commands to navigate to a chosen location. Then ‘mkdir’ to create a directory. Unpack the source distribution .zip file, or cloned Github JSim repo into it.
+5.  Set environment variable $JSIMSRC to JSim's SRC2.0 folder within the JSim installation.
+    * This link provides a helpful explanation about setting environment variables ([MacOS enviro variables](https://medium.com/@himanshuagarwal1395/setting-up-environment-variables-in-macos-sierra-f5978369b255)). Use terminal command ‘cd ‘ to ensure you are in the top folder before following these steps:
+    * Briefly, the terminal commands outlined in the link above are:
+        (1) nano .bash_profile: this will open a text editing document
+        (2) in the text editor add the line: 'export JSIMSRC= folder path'. Where 'folder path' ends in the SRC2.0 file.
+        Ensure that there are no spaces between the variable name and folder path. Example: 'export JSIMSRC=/Users/Name/JSim/SRC2.0'
+        Use cmd + x to exit .bash_profile (if using nano). Make sure to save the file by following prompts
+6.  Set your $PATH to include $JSIMSRC/build (location of JSim build scripts).
+
+    This can also be done in the .bash_profile file using command: 'export PATH=$PATH:$JSIMSRC/build'
+    Make sure to include the '$PATH:' . Otherwise other files in the $PATH will be overridden.
+
+7.  Confirm Oracle Java SDK 1.8 is already installed on MacIntosh. To check if installed use terminal command: 'echo $JAVA_HOME'. Set JSIMSDK to java home ( 'export JSIMSDK=$JAVA_HOME' ).
+8.  Confirm gcc and gfortran are on your system and edit $JSIMSRC/home/lib/Makefile.global.macos to match the appropriate location for the compilers and fortran libraries.
+    * For gcc 6.3.0, this involved changing the FLIB extension: x86_64-apple-darwin14 was modified to x86_64-apple-darwin16.
+    * libgfortranbegin.a is no longer a file in gcc 6.3.0, so the 'FBEGLIB = ' line can be commented out without linker errors.
+9. Download a copy of the extra libraries:
+   * wget -r -np http://www.physiome.org/jsim/download/jsimauxlib/ver#/macos
+   * Where ver# is current JSim version number (example: 2.07)
+   * mv www.physiome.org/jsim/download/jsimauxlib/ver# $JSIMSRC/jsimauxlib
+   * rm -r -f www.physiome.org/
+   * Set the environment variable JSIMAUXLIB=$JSIMSRC/jsimauxlib
+
+JSIMAUXLIB contains libsbml native libraries for each architecture. The libsbml library is specific to the jar file used in the source distribution, and other versions will not work.
+10. Build JSim entirely with the command jsbuild.all. If you are modifying JSim, examine this script to find short ways of building limited parts of JSim. This will save you a lot of time because the entire build takes a long time.
+11. JSim versions 2.03 and above support or Intel-based MacIntoshes. The script jsbuild.fat, used in 2.02 and below, is no longer in use.
+12. You should now be able to launch your new built JSim GUI with jsim.db, or the JSim batch interface with jsbatch.db.
 
 # Building JSim on MS Windows
