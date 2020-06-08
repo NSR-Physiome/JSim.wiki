@@ -107,5 +107,13 @@ JSim's Windows build requires assistance from a helper Linux or MacIntosh workst
 9. You should now be able to launch your new built JSim GUI from Cygwin with jsim.db, or the JSim batch interface with jsbatch.db. (jsim.bat and jsbatch.bat will also work from a Windows command-line, or by double-clicking.)
 
 # Creating JSim Binary distribution
+Binary distribution may be created for all 3 supported platforms (Windows, MacIntosh, Linux) from either a Linux or MacIntosh workstation.
+
+1.  Build JSim from source on your Linux or MacIntosh workstation.
+2.  If you wish to build binary distributions for other platforms as well, build on those platforms and copy the architecture-specific files to $JSIMSRC/native.
+3.  Run jsdist.bin ARCH, where ARCH is one of linux, macos, or win32. The resulting .zip archive will be created in $JSIMSRC/dist.
+4.  Install your newly created .zip archive using the standard installation instructions for the target machine.
+
+
 
 # Running the JSim verify suite
