@@ -73,3 +73,39 @@ JSIMAUXLIB contains libsbml native libraries for each architecture. The libsbml 
 12.  You should now be able to launch your new built JSim GUI with jsim.db, or the JSim batch interface with jsbatch.db.
 
 # Building JSim on MS Windows
+
+JSim's Windows build requires assistance from a helper Linux or MacIntosh workstation to build JSim Java code. Only Windows native code is built on Windows itself.
+
+1.  Build JSim from source on your helper workstation, following the above instructions, with one change: the auxilliary libraries to be downloaded need to be the native windows versions, not ones for linux. If you are building on an NSR system, the above instructions need not be changed at all, as versions for all systems exist in /NSRware/jsimauxlib/. If you are not on an NSR system, download the win32 versions with the following commands:
+       * wget -r -np http://www.physiome.org/jsim/download/jsimauxlib/ver#/win32
+       * Where ver# is current JSim version number (example: 2.07)
+       * mkdir -p $JSIMSRC/jsimauxlib
+       * mv www.physiome.org/jsim/download/jsimauxlib/ver#/win64 $JSIMSRC/jsimauxlib/
+       * rm -r -f www.physiome.org/
+       * Set the environment variable JSIMAUXLIB=$JSIMSRC/jsimauxlib
+    JSIMAUXLIB contains libsbml native libraries and redistributable JREs for each architecture. The libsbml library is specific to the jar file used in the source distribution, and other versions will not work.
+
+2.  On your helper workstation, run jsdist.srcaux. This will create $JSIMSRC/dist/JSim_srcaux_2_??.zip.
+
+3.  On your Windows workstation, install Cygwin (a Unix-like environment for Windows). Make sure sh, make and ldd are a part of the installation.
+
+4.  Install Mingw versions of gcc 4.x and gfortran 4.x (http://www.mingw.org/). Do not use the Cygwin compilers since we need to generate libraries that depend only on MS Windows libraries.
+
+5.  Perform the following operations in a Cygwin bash shell:
+   * Create a new directory and unzip the srcaux .zip file from above in it. Set the environment variable JSIMSRC to this directory.
+   * Edit $JSIMSRC/home/lib/Makefile.global.win64 to match the appropriate locations of gcc and gfortran (installed above) on your system.
+
+6. Set your PATH variable to include $JSIMSRC/build.
+
+7. Set the environment variables:
+``  JSIMAUXLIB=$JSIMSRC/auxlib
+``  JSIMJARDIR=$JSIMAUXLIB
+``  JSIMSDK=$JSIMAUXLIB/jre
+
+8. Build JSim native libraries with jsbuild.native. Do not run jsbuild.all like on other systems above. jsbuild.all does not work properly on Windows.
+
+9. You should now be able to launch your new built JSim GUI from Cygwin with jsim.db, or the JSim batch interface with jsbatch.db. (jsim.bat and jsbatch.bat will also work from a Windows command-line, or by double-clicking.)
+
+# Creating JSim Binary distribution
+
+# Running the JSim verify suite
