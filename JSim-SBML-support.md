@@ -45,8 +45,11 @@ expat and libxml came preinstalled on MacOS; the only issue is that it's a dynam
 So! Assuming you have all that, we're ready to compile. We're going to run cmake--if you're in a console window you'll want to run 'ccmake' (cmake for consoles); if you're actually at the computer in question, you can run 'cmake-gui' which is prettier and has a slightly better UI. 
 
 In any event, cd into the libsbml directory (libsbml-5.0.0/, *not* libsbml-5.0.0/src/), then create a new directory in which to build; I usually use the creative name 'build': 
+
 ``cd libsbml-5.0.0/; mkdir build; cd build``
+
 Then from that working directory, run ccmake or cmake-gui with the argument '..' for 'up one directory': 
+
 ``cmake-gui ..``
 (you're pointing at the root 'CMakeLists.txt' file) 
 
@@ -141,6 +144,108 @@ Now hit the Configure button (or 'c') again. This will pop up new options if you
 It will also find SWIG_DIR and SWIG_VERSION based on the version of SWIG_EXECUTABLE you set. 
 
 If you're on a mac, you may want to change `CMAKE_OSX_ARCHITECTURES` to confirm 64 bit binaries, so for now we only need the amd64: delete the i386 and ppc option, if listed, and just leave 'amd64'. 
+
+Hit 'configure' again, and if there are no further issues, you will now be able to hit 'g'/the 'Generate' button. If no such option appears, try hitting 'configure' again and looking for unset variables you think sound important. My final version on a mac looked like: 
+
+`CMAKE_BUILD_TYPE                 Release`                                                    
+ 
+`CMAKE_INSTALL_PREFIX             ../install`                                                 
+ 
+`CMAKE_OSX_ARCHITECTURES          amd64;`
+ 
+`CMAKE_OSX_DEPLOYMENT_TARGET   `                                                              
+ 
+`CMAKE_OSX_SYSROOT                /Developer/SDKs/MacOSX10.5.sdk`                             
+ 
+`ENABLE_LAYOUT                    OFF    `                                                    
+ 
+`ENABLE_UNIVERSAL                 ON  `                                                       
+ 
+`EXTRA_LIBS `                                                                                 
+ 
+`LIBBZ_INCLUDE_DIR                /usr/include`                                               
+ 
+`LIBBZ_LIBRARY                    /usr/lib/libbz2.dylib`                                      
+ 
+`LIBEXPAT_INCLUDE_DIR             /usr/include `                                              
+ 
+`LIBEXPAT_LIBRARY                 /usr/lib/libexpat.dylib`                                    
+ 
+`LIBXML_INCLUDE_DIR               /usr/include/libxml2`                                       
+ 
+`LIBXML_LIBRARY                   /usr/lib/libxml2.dylib`                                     
+ 
+`LIBZ_INCLUDE_DIR                 /usr/include `                                              
+ 
+`LIBZ_LIBRARY                     /usr/lib/libz.dylib`                                        
+ 
+`SWIG_DIR                         /Users/lpsmith/swig/share/swig/2.0.3'                       
+ 
+`SWIG_EXECUTABLE                  /users/lpsmith/swig/bin/swig `                              
+ 
+`SWIG_VERSION                     2.0.3 `                                                     
+ 
+`WITH_BZIP2                       OFF `                                                       
+ 
+`WITH_CHECK                       OFF  `                                                      
+ 
+`WITH_CPP_NAMESPACE               OFF`                                                        
+ 
+`WITH_CSHARP                      OFF `                                                       
+ 
+`WITH_DOXYGEN                     OFF `                                                       
+ 
+`WITH_EXAMPLES                    OFF `                                                       
+ 
+`WITH_EXPAT                       ON `                                                        
+ 
+`WITH_JAVA                        ON `                                                        
+ 
+`WITH_LIBXML                      OFF `                                                       
+ 
+`WITH_MATLAB                      OFF `                                                       
+ 
+`WITH_OCTAVE                      OFF `                                                       
+ 
+`WITH_PERL                        OFF `                                                       
+ 
+`WITH_PYTHON                      OFF `                                                       
+ 
+`WITH_RUBY                        OFF `                                                       
+ 
+`WITH_SWIG                        ON `                                                        
+ 
+`WITH_XERCES                      OFF `                                                       
+ 
+`WITH_ZLIB                        OFF  `        
+
+Note that it doesn't matter that `LIBBZ_LIBRARY` etc. are set: since `WITH_BZIP2` is off, it won't use it. If you didn't have it on your system and it's set to something like `NOTFOUND` this is OK. 
+
+After you've generated output, you'll then have Makefiles in your build/ directory. If you configured it for Visual Studio, you can load it up there; otherwise, you'll probably want to type 'make' now. If you want to see what's going on, type: 
+  ` make VERBOSE=true`
+
+If you leave off the VERBOSE bit, it'll still work, just be more mysterious. 
+
+Finally, install! 
+
+` make install`
+
+and it'll put it in ../install or wherever you pointed it! 
+
+For Windows/visual studio, the above instructions can still be followed. The only thing to keep in mind is that once you are in VS, you'll need to change the project to 'Release' yourself, since by default it'll always come up 'Debug'. Hitting 'build' will build everything, and building the INSTALL target will install it.
+
+The files we will actually need in JSim are three: 
+`[install]/share/libsbml/bindings/java/libsbmlj.jar`
+
+`[install]/share/libsbml/bindings/java/libsbmlj.dylib (or .so or .dll)`
+
+`[install]/lib/libsbml.dylib (or .so or .dll)`
+
+Note that on a Mac, the 5.0.0 CMake build would create bindings/java/libsbmlj.dylib, but this was changed in svn (so presumably for all future versions of the library) to create bindings/java/libsbmlj.jnilib It is the exact same file, and it is fine if you rename one to the other. 
+
+The .jar file goes in `[JSim]/third/server/` 
+And the other two go in `[jsimauxlib]/[system]/` 
+You'll need to re-run jsbuild.j to get the new .jar file (I think) and after that, you're good to go! 
 
 ### MacOS application issues:
 
