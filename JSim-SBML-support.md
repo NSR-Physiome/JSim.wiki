@@ -258,7 +258,57 @@ Pay attention to any error messages.
 
 ### Building sbtranslate (Antimony)
 
+Instructions for building sbtranslate are available on Antimony's website: http://antimony.sourceforge.net/antimony-installation.html. You should already have everything you need from building libsbml, with the exception of the CellML SDK. I'm not going to try to tell you how to build CellML here, because that's too complicated. My advice is to try downloading the SDK for your platform, and if it works, great, and if not, turn off Antimony's ability to translate CellML (by turning off 'WITH_CELLML' in CMake). If I recall correctly, the current version of JSim doesn't even attempt to use sbtranslate to translate CellML anyway. 
+
+A few other things of note: 
+* Point LIBSBML_INCLUDE_DIR to wherever you installed libsbml/include/ 
+* Point LIBSBML_LIBRARY to wherever you installed libsbml/lib/libsbml.[whatever] 
+* Point CELLML_API_INSTALL_DIR to wherever you copied the CellML SDK. 
+* You don't need WITH_COMP_SBML, WITH_QTANTIMONY, WITH_SBW, or WITH_SBW_TRANSLATOR: turn all of these off. 
+
+Once you build sbtranslate, you'll need to put that plus all its dependencies into [jsimauxlib]/[system]/. The dependencies are: 
+* sbtranslate 
+* libantimony 
+* libsbml (which should already be there) 
+* If you have included CellML: 
+   * libannotools
+   * libceleds
+   * libcellml
+   * libcevas
+   * libcuses
+   * libmalaes
+   * libtelicems
+
+**Mac users:** You may have to update the following script (sbtranslate.sh): 
+
+` #!/bin/sh
+
+`# wrapper for sbtranslate`
+
+`#  needed since forked process from JSim does not autoset DYLD_LIBRARY_PATH`
+
+`DIR='echo $0 | sed s/sbtranslate.sh//' `
+
+`cd $DIR`
+
+`export DYLD_LIBRARY_PATH=$DIR`
+
+`./sbtranslate $* `
+
+due to name changes, etc. This script is necessary when users start JSim using the point and click method (as opposed to command line start-up) so that when JSim calls sbtranslate it can find the dependent libraries (libsbml.dylib libantimony.dylib). 
+
 ### Building SBML to Matlab code generator (sbml2matlab)
+
+sbml2matlab is a translator program that converts an SBML model into a MATLAB function and it is used by JSim to convert JSim MML models(converted to SBML) into Matlab code. See [sbml2matlab](https://github.com/sys-bio/sbml2matlab) web site for up-to-date, detailed, build instructions. The sbml2matlab executable is dependent on the libSBML library. 
+
+Dependencies: 
+libsbml - library of SBML APIs, built above.
+cmake - used to generate platform specific 'make' files and/or MS Visual Studio solution.
+First download source code from sbml2matlab web site. Next, generate platform specific build instructions for sbml2matlab by creating a build directory and cd into it: 
+
+`cd dir_where_sbml2matlab_code_is; mkdir build; cd build`
+
+Now run cmake ('ccmake ..' or 'cmake-gui') and fill out necessary information to generate build scripts for the particular platform. Below is an example from the MacOS: 
 
 
 
