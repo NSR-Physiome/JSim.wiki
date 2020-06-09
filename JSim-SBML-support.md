@@ -247,7 +247,14 @@ The .jar file goes in `[JSim]/third/server/`
 And the other two go in `[jsimauxlib]/[system]/` 
 You'll need to re-run jsbuild.j to get the new .jar file (I think) and after that, you're good to go! 
 
-### MacOS application issues:
+**MacOS application issues:** For libsbml to work properly in the MacOS double-click application, the reference to libsbml.dylib in libsbmlj.jnilib must be changed. This is accomplished via $JSIMSRC/build/jsset_libsbmlj. This does not affect command-line launch of JSim on MacOS, only double-click launch. jssetup_libsbmlj requires you environment be set properly for a JSim source build:
+
+First set you enviromnent for a JSim source build (JSIMSRC, etc). Then issue the following command in the MacOS libsbml build directory:
+
+`jssetup_libsbmlj libsbmlj.jnilib`
+
+Pay attention to any error messages. 
+
 
 ### Building sbtranslate (Antimony)
 
