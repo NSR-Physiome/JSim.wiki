@@ -32,6 +32,7 @@ Next, we need a few programs and libraries: SWIG, and an XML parser--I went with
 SWIG came pre-installed on most systems on which I tested, but version 1.3.31 had a bug in it that prevented compiling ('buffer overflow error'); the more recent 2.0.3 worked fine for me. I compiled it from source; the only warning here is that it will also need something called 'pcre', available from ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/. 'Configure' in the SWIG directory gave me easy-to-follow directions; I downloaded PCRE into the SWIG working directory, then ran, from that directory, Tools/pcre-build.sh and this configured and compiled pcre. Then I ran 'configure', 'make', and 'make install' from that same directory to get SWIG up and running, with 
 
 ``configure``
+
 ``--prefix=/User/lpsmith/swig/``
 
 so it would compile into where I wanted it. 
@@ -41,6 +42,81 @@ One word of caution here: If you want to be able to use a single libsbml.jar fil
 expat and libxml came preinstalled on MacOS; the only issue is that it's a dynamic library so you'd have to bundle it up with everything else. If you wanted to compile it static and link that into libsbml instead, you'd have one less file to deal with in distributing. 
 
 ### Building libsbml
+So! Assuming you have all that, we're ready to compile. We're going to run cmake--if you're in a console window you'll want to run 'ccmake' (cmake for consoles); if you're actually at the computer in question, you can run 'cmake-gui' which is prettier and has a slightly better UI. 
+
+In any event, cd into the libsbml directory (libsbml-5.0.0/, *not* libsbml-5.0.0/src/), then create a new directory in which to build; I usually use the creative name 'build': 
+``cd libsbml-5.0.0/; mkdir build; cd build``
+Then from that working directory, run ccmake or cmake-gui with the argument '..' for 'up one directory': 
+``cmake-gui ..``
+(you're pointing at the root 'CMakeLists.txt' file) 
+
+Now hit the 'configure' button (cmake-gui) or 'c' (ccmake) and it'll churn a bit and make you a list of options. If you're on Windows, it'll ask which type of build system you want to use--I tend to use Visual Studio for my projects, but cygwin is also available, if you have that installed. For me, using ccmake on MacOS, I see:
+ 
+`CMAKE_BUILD_TYPE                *Release`
+
+`CMAKE_INSTALL_PREFIX            */usr/local`
+
+`CMAKE_OSX_ARCHITECTURES         *  `   
+                                        
+ `CMAKE_OSX_DEPLOYMENT_TARGET     * `
+                                            
+ `CMAKE_OSX_SYSROOT               */Developer/SDKs/MacOSX10.5.sdk`
+
+` ENABLE_LAYOUT                   *OFF`
+
+ `ENABLE_UNIVERSAL                *OFF'
+
+ `EXTRA_LIBS                      *'                                             
+ 
+`LIBBZ_INCLUDE_DIR               */usr/include`
+ 
+`LIBBZ_LIBRARY                   */usr/lib/libbz2.dylib`
+ 
+`LIBXML_INCLUDE_DIR              */usr/include/libxml2`
+ 
+`LIBXML_LIBRARY                  */usr/lib/libxml2.dylib`
+ 
+`LIBZ_INCLUDE_DIR                */usr/include`
+ 
+`LIBZ_LIBRARY                    */usr/lib/libz.dylib`
+ 
+`SWIG_EXECUTABLE                 */usr/bin/swig`
+ 
+`WITH_BZIP2                      *ON`
+ 
+`WITH_CHECK                      *OFF`
+ 
+`WITH_CPP_NAMESPACE              *OFF`
+ 
+`WITH_CSHARP                     *OFF`
+ 
+`WITH_DOXYGEN                    *OFF`
+ 
+`WITH_EXAMPLES                   *OFF`
+ 
+`WITH_EXPAT                      *OFF`
+ 
+`WITH_JAVA                       *OFF`
+ 
+`WITH_LIBXML                     *ON`
+ 
+`WITH_MATLAB                     *OFF`
+ 
+`WITH_OCTAVE                     *OFF`
+ 
+`WITH_PERL                       *OFF`
+ 
+`WITH_PYTHON                     *OFF`
+ 
+`WITH_RUBY                       *OFF`
+ 
+`WITH_SWIG                       *ON`
+ 
+`WITH_XERCES                     *OFF`
+ 
+`WITH_ZLIB                       *ON`
+
+with instructions on how to change these at the bottom. In the GUI, all the 'ON/OFF' options are check marks. We do indeed want to change some of the options here, from the top: 
 
 ### MacOS application issues:
 
