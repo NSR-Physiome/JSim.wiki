@@ -64,9 +64,9 @@ Now hit the 'configure' button (cmake-gui) or 'c' (ccmake) and it'll churn a bit
 
 ` ENABLE_LAYOUT                   *OFF`
 
- `ENABLE_UNIVERSAL                *OFF'
+ `ENABLE_UNIVERSAL                *OFF`
 
- `EXTRA_LIBS                      *'                                             
+ `EXTRA_LIBS                      *`                                            
  
 `LIBBZ_INCLUDE_DIR               */usr/include`
  
@@ -117,6 +117,8 @@ Now hit the 'configure' button (cmake-gui) or 'c' (ccmake) and it'll churn a bit
 `WITH_ZLIB                       *ON`
 
 with instructions on how to change these at the bottom. In the GUI, all the 'ON/OFF' options are check marks. We do indeed want to change some of the options here, from the top: 
+
+The first thing you probably should do is change the compiler from 'c++' to 'g++', since that's more likely to be what was used for other projects. So switch to the 'advanced view'--this is a button in the GUI, and the 't' button (for 'toggle') in ccmake. Find `CMAKE_CXX_COMPILER` and switch it to g++ (probably /usr/bin/g++) and hit 'compile' again. (When you change the compiler, all the other options get reset, so we have to do this first).
 
 ### MacOS application issues:
 
