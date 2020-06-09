@@ -179,7 +179,7 @@ Hit 'configure' again, and if there are no further issues, you will now be able 
  
 `LIBZ_LIBRARY                     /usr/lib/libz.dylib`                                        
  
-`SWIG_DIR                         /Users/lpsmith/swig/share/swig/2.0.3'                       
+`SWIG_DIR                         /Users/lpsmith/swig/share/swig/2.0.3`                       
  
 `SWIG_EXECUTABLE                  /users/lpsmith/swig/bin/swig `                              
  
