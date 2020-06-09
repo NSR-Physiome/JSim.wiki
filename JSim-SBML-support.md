@@ -120,6 +120,8 @@ with instructions on how to change these at the bottom. In the GUI, all the 'ON/
 
 The first thing you probably should do is change the compiler from 'c++' to 'g++', since that's more likely to be what was used for other projects. So switch to the 'advanced view'--this is a button in the GUI, and the 't' button (for 'toggle') in ccmake. Find `CMAKE_CXX_COMPILER` and switch it to g++ (probably /usr/bin/g++) and hit 'compile' again. (When you change the compiler, all the other options get reset, so we have to do this first).
 
+Next, if you're on a 64-bit system, you'll need to compile to a 32-bit architecture to be compatible with the rest of JSim. To do this, you'll again need to be in the 'advanced view'. Find `CMAKE_CXX_FLAGS` and add '-m32', and find `CMAKE_C_FLAGS` and add '-m32' there, too. (Note: if you compiled libexpat yourself, you'll need to do the same thing there. I edited the Makefile after running 'configure' and just added '-m32' to all the various CFLAGS and CXXFLAGS.) After changing these options, my ccmake screen here looks like: 
+
 ### MacOS application issues:
 
 ### Building sbtranslate (Antimony)
