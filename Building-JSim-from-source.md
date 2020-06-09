@@ -26,7 +26,7 @@ Testing your JSim build: [The JSim verification suite.](https://github.com/NSR-P
 
 # Building JSim on linux
 1.  Perform the following in a Bash shell.
-2.  Create a new directory and unpack the source distribution .zip file, or NSR CVS checkout into it. Set environment variable JSIMSRC to this directory.
+2.  Create a new directory and unpack/download the source distribution .zip file or this git project. Set environment variable JSIMSRC to this directory.
 3.  Set your PATH to include $JSIMSRC/build.
 4.  Install the Oracle Java SDK (or OpenJava JDK) version 1.8 on your system. Set environment variable JSIMSDK its location. For example: /usr/local/jdk.
 5.  Install gcc and gfortran version 4 on your system and edit $JSIMSRC/home/lib/Makefile.global.linux to match the appropriate locations. The distributed version of this file currently targets currently 64-bit EL5. Comments in the file allow modification for other linux versions, including a mix of 32 and 64 bit EL6. Uncommment and comment this file to match your particular machine.
@@ -45,7 +45,7 @@ Testing your JSim build: [The JSim verification suite.](https://github.com/NSR-P
 Building JSim on MacOS is largely similar to building on Linux. These instructions pertain to MacOS High Sierra (10.13.x)
 
 1.  Install Xcode from the App store. Specifically, install the Xcode Command line tools. JSim needs the gcc/c++ compiler to build native code.
-2.  JSim also requires gfortran for some of the fortran based native code. A gfortran installer can be found on this site (MacOS gfortran binaries). Version 6.3 for MacOS 10.12 was compatible with MacOS 10.13.6. More information on gfortran can be found here.
+2.  JSim also requires gfortran for some of the fortran based native code. A gfortran installer can be found on this site ([MacOS gfortran binaries](https://github.com/fxcoudert/gfortran-for-macOS/releases)). Version 6.3 for MacOS 10.12 was compatible with MacOS 10.13.6. More information on gfortran can be found here [gnu gfortran](http://gcc.gnu.org/fortran/).
 3.  Open the MacOS Terminal application and perform the following in a Bash shell.
 4.  Use ‘cd’ and ‘ls’ commands to navigate to a chosen location. Then ‘mkdir’ to create a directory. Unpack the source distribution .zip file, or cloned Github JSim repo into it.
 5.  Set environment variable $JSIMSRC to JSim's SRC2.0 folder within the JSim installation.
