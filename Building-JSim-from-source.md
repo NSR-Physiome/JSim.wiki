@@ -1,5 +1,5 @@
 # Introduction
-An overview of the structure of the JSim source code base, and how to build JSim from that source code. This page describes how JSim source code is structured, and how to build a JSim binary distribution from that source code. There are minor differences in the build procedure depending upon which method of source code access you use, which are noted in this document. Use of JSim source code must be in accordance with the file license.html found in the distribution root directory.
+An overview of the structure of the JSim source code base, and how to build a binary distribution of JSim from that source code. There are minor differences in the build procedure depending upon which method of source code access you use, which are noted in this document. Use of JSim source code must be in accordance with the file license.html found in the distribution root directory.
 
 # Source distribution overview:
 *   README - read this first
