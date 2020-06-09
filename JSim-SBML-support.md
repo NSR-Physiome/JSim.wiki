@@ -3,9 +3,9 @@
 JSim version 2.03 and above require the main libraries and java bindings from libSBML, the utility program sbtranslate from the Antimony package, and sbml2matlab program (JSim v2.07 and above) for full functionality. This document describes how to obtain what you need from those packages.
 
 The core JSim program requires libsbml to perform its SBML/MML translations and Matlab code generation. This means that we need: 
-* libsbml, the core C++ library; 
-* libsbmlj, the SWIG-based wrapper Java-to-C++ library; and 
-* libsbmlj.jar, the java code that calls the SWIG library. 
+* ``libsbml``, the core C++ library; 
+* ``libsbmlj``, the SWIG-based wrapper Java-to-C++ library; and 
+* ``libsbmlj.jar``, the java code that calls the SWIG library. 
 
 By default, libsbml distributions will statically link the libsbml library and the libsbmlj library (plus any dependent XML-reading libraries and compression libraries), so there is only a single library file that you need (libsbmlj), plus the jar file. If space is not an issue, it is highly recommended that this be used directly. However, if space is an issue, it is possible to compile the library yourself.
 
