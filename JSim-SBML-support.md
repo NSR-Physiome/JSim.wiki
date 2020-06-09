@@ -120,7 +120,27 @@ with instructions on how to change these at the bottom. In the GUI, all the 'ON/
 
 The first thing you probably should do is change the compiler from 'c++' to 'g++', since that's more likely to be what was used for other projects. So switch to the 'advanced view'--this is a button in the GUI, and the 't' button (for 'toggle') in ccmake. Find `CMAKE_CXX_COMPILER` and switch it to g++ (probably /usr/bin/g++) and hit 'compile' again. (When you change the compiler, all the other options get reset, so we have to do this first).
 
-Next, if you're on a 64-bit system, you'll need to compile to a 32-bit architecture to be compatible with the rest of JSim. To do this, you'll again need to be in the 'advanced view'. Find `CMAKE_CXX_FLAGS` and add '-m32', and find `CMAKE_C_FLAGS` and add '-m32' there, too. (Note: if you compiled libexpat yourself, you'll need to do the same thing there. I edited the Makefile after running 'configure' and just added '-m32' to all the various CFLAGS and CXXFLAGS.) After changing these options, my ccmake screen here looks like: 
+Next, set `CMAKE_INSTALL_PREFIX` to where you want libsbml installed. I tend to use '../install', which will build it in [libsbml]/install/ 
+
+If your installed version of SWIG is old, you'll need to change `SWIG_EXECUTABLE` to the version you compiled. For me, this was /Users/lpsmith/swig/bin/swig 
+
+Since space is an issue, we're going to turn off the automatic reading of .zip and .bz files: turn off both `WITH_BZIP2` and `WITH_ZLIB`. 
+
+If you're compiling on a mac and want universal binaries (Not necessary anymore, all 64 bit), set ENABLE_UNIVERSAL to ON. 
+
+To get the java bindings, turn on WITH_JAVA. (note: 'WITH_SWIG' is required if you want Java; it's on by default and you can and should leave it on.) 
+
+There are three options for using a particular xml library: `WITH_LIBXML`, `WITH_EXPAT`, and `WITH_XERCES`. Exactly one of these should be turned on, and the other two should be turned off. By default, WITH_LIBXML is on, but CellML also uses libxml in a way that's incompatible with libsbml's use of it, so if you want CellML translation, turn that off, and turn on either expat or xerces. For me, this was `WITH_EXPAT`. 
+
+Now hit the Configure button (or 'c') again. This will pop up new options if you changed the xml parsing library, namely, the directory where it found it. For me when compiling on linux, it found expat installed, but I went ahead and changed it to a version I compiled myself: 
+
+`LIBEXPAT_INCLUDE_DIR             /user3/lpsmith/expat/include`
+                 
+`LIBEXPAT_LIBRARY                 /user3/lpsmith/expat/lib/libexpat.so `        
+
+It will also find SWIG_DIR and SWIG_VERSION based on the version of SWIG_EXECUTABLE you set. 
+
+If you're on a mac, you may want to change `CMAKE_OSX_ARCHITECTURES` to confirm 64 bit binaries, so for now we only need the amd64: delete the i386 and ppc option, if listed, and just leave 'amd64'. 
 
 ### MacOS application issues:
 
