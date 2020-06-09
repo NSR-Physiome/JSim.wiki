@@ -1,18 +1,18 @@
 # Building SBML libraries and programs for JSim.
 
-# Introduction and requirements
+## Introduction and requirements
 
-# Extracting from binaries:
+## Extracting from binaries:
 
-# Building from source
+## Building from source
 
-## Building libsbml
+### Building libsbml
 
-## MacOS application issues:
+### MacOS application issues:
 
-## Building sbtranslate (Antimony)
+### Building sbtranslate (Antimony)
 
-## Building SBML to Matlab code generator (sbml2matlab)
+### Building SBML to Matlab code generator (sbml2matlab)
 
 
 
