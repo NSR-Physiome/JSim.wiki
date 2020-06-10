@@ -314,8 +314,122 @@ First download source code from sbml2matlab web site. Next, generate platform sp
 
 Now run cmake ('ccmake ..' or 'cmake-gui') and fill out necessary information to generate build scripts for the particular platform. Below is an example from the MacOS: 
 
+`CMAKE_BUILD_TYPE  `                                  
 
+`CMAKE_INSTALL_PREFIX             ../install`                                   
 
+`CMAKE_OSX_ARCHITECTURES          amd64 `                                        
 
+`CMAKE_OSX_DEPLOYMENT_TARGET`                                                   
 
+`CMAKE_OSX_SYSROOT                /Developer/SDKs/MacOSX10.6.sdk `              
+ 
+`LIBSBML_BIN                      /Users/bartj/SBML/libsbml-5.4.1/install/lib`  
+ 
+`LIBSBML_INCLUDE                  /Users/bartj/SBML/libsbml-5.4.1/install/include`
+ 
+`LIBSBML_LIB                      /Users/bartj/SBML/libsbml-5.4.1/install/lib ` 
 
+Advanced page of cmake ('t' toggle between pages): 
+
+`CMAKE_AR                         /usr/bin/ar`                                  
+ 
+`CMAKE_BUILD_TYPE `                                                             
+ 
+`CMAKE_COLOR_MAKEFILE             ON`                                           
+ 
+`CMAKE_CXX_COMPILER               /usr/bin/c++`                                 
+ 
+`CMAKE_CXX_FLAGS`                                                           
+ 
+`CMAKE_CXX_FLAGS_DEBUG            -g `                                          
+ 
+`CMAKE_CXX_FLAGS_MINSIZEREL       -Os -DNDEBUG`                                 
+ 
+`CMAKE_CXX_FLAGS_RELEASE          -O3 -DNDEBUG`                                 
+ 
+`CMAKE_CXX_FLAGS_RELWITHDEBINFO   -O2 -g `                                      
+ 
+`CMAKE_C_COMPILER                 /usr/bin/gcc`                                 
+ 
+`CMAKE_C_FLAGS`                                                             
+ 
+`CMAKE_C_FLAGS_DEBUG              -g `                                          
+ 
+`CMAKE_C_FLAGS_MINSIZEREL         -Os -DNDEBUG`                                 
+ 
+`CMAKE_C_FLAGS_RELEASE            -O3 -DNDEBUG`                                 
+ 
+`CMAKE_C_FLAGS_RELWITHDEBINFO     -O2 -g`                                       
+ 
+`CMAKE_EXE_LINKER_FLAGS`                                                        
+ 
+`CMAKE_EXE_LINKER_FLAGS_DEBUG `                                                 
+ 
+`CMAKE_EXE_LINKER_FLAGS_MINSIZE`                                                
+ 
+`CMAKE_EXE_LINKER_FLAGS_RELEASE `                                               
+ 
+`CMAKE_EXE_LINKER_FLAGS_RELWITH `                                             
+ 
+`CMAKE_INSTALL_NAME_TOOL          /usr/bin/install_name_tool`                   
+ 
+`CMAKE_INSTALL_PREFIX             /usr/local `                                  
+ 
+`CMAKE_LINKER                     /usr/bin/ld `                                 
+ 
+`CMAKE_MAKE_PROGRAM               /usr/bin/make`                                
+ 
+`CMAKE_MODULE_LINKER_FLAGS `                                                    
+ 
+`CMAKE_MODULE_LINKER_FLAGS_DEBU `                                               
+ 
+`CMAKE_MODULE_LINKER_FLAGS_MINS `                                               
+ 
+`CMAKE_MODULE_LINKER_FLAGS_RELE `                                               
+ 
+`CMAKE_MODULE_LINKER_FLAGS_RELW`                                                
+ 
+`CMAKE_NM                         /usr/bin/nm `                                 
+ 
+`CMAKE_OBJCOPY                    CMAKE_OBJCOPY-NOTFOUND`                       
+ 
+`CMAKE_OBJDUMP                    CMAKE_OBJDUMP-NOTFOUND `                      
+ 
+`CMAKE_OSX_ARCHITECTURES `                                                      
+ 
+`CMAKE_OSX_DEPLOYMENT_TARGET  `                                                 
+ 
+`CMAKE_OSX_SYSROOT                /Developer/SDKs/MacOSX10.6.sdk`               
+ 
+`CMAKE_RANLIB                     /usr/bin/ranlib`                              
+ 
+`CMAKE_SHARED_LINKER_FLAGS `                                                    
+ 
+`CMAKE_SHARED_LINKER_FLAGS_DEBU `                                               
+ 
+`CMAKE_SHARED_LINKER_FLAGS_MINS `
+
+**The important parts are: the locations of libsbml and sbml header files.** When happy with the information hit 'configure' again, and if there are no further issues, you will now be able to hit 'g', the 'Generate' button to generate build information targeting the particular OS. Exit cmake. Now that the build files have been created then either type 'make' in the build directory or open up the MS visual studio .sln file with Visual Studio Express and build all (If building for MS Windows). Two files are generated which need to be copied over to jsimauxlib directory:
+
+* ibNOM.so (NOM.dll)
+* sbml2matlab(.exe) 
+
+**Mac users:** You may have to update the following script (sbml2matlab.sh): 
+`#!/bin/sh`
+
+`# wrapper for sbtranslate`
+
+`#  needed since forked process from JSim does not autoset DYLD_LIBRARY_PATH`
+
+` DIR='echo $0 | sed s/sbml2matlab.sh//' `
+
+`cd $DIR`
+
+`export DYLD_LIBRARY_PATH=$DIR`
+
+` ./sbml2matlab $* `
+
+due to name changes, etc. This script is necessary when users start JSim using the point and click method (as opposed to command line start-up) so that when JSim calls sbml2matlab it can find the dependent libraries (libsbml.dylib and libNOM.dylib). 
+
+That's it! 
