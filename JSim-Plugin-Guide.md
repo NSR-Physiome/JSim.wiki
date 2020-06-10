@@ -35,3 +35,26 @@ The plugin classes may be compiled against the JSimClient and JSimServer distrib
 Details for plugin programming may be found in the JSim Public API .
 
 See `$JSIMHOME/doc/plugins` in your JSim distribution for some examples of JSim plugins and how to build them (on a Macintosh, the doc directory is in the installation directory). More complete documentation for plugin programming may be found in the JSim Public API .
+
+Currently supported plugin types:
+* DataFormat : allow import and export of JSim data in formats not currently supported by JSim.
+* Graphic : allow customized graphics representation of JSim model properties, constraints and (possibly live) data.
+* ModelEasel : allow point-and-click model building within JSim.
+* Optimizer : allow use of novel optimization algorithms not currently supported by JSim.
+
+Planned future plugin types:
+* ODESolver : allow external ODE solvers in JSim model run-time calculations.
+if you have ideas for other JSim plugin types, please contact the JSim development team.
+
+## DataFormat plugins
+A DataFormat plugin allows import and export of JSim data in formats not currently supported by JSim. This client-side plugin extends the JSim internal class JSim.data.DataFormat. DataFormat may implement an associated DataReader (for importing data) or a DataWriter (for exporting data) or both. Each DataFormat defines a set of file suffixes (e.g. .mydata) that are associated with the format.
+
+DataReader plugin functionality is activated when a data file is read (e.g. the -f switch) and has one of the format associated suffixes.
+
+In JSim, DataWriter plugin functionality is activated when a data file is written (e.g. PlotPage -> Export data file...) that has one of the format associated suffixes. In jsbatch, it is activated via the -ofmt switch, where the format name corresponds to 'JSim.data.DataFormat.shortName()'. (Note this is not necessarily the same as the plugin "variant", however it is probably simplest for the two to be the same.)
+
+A simple DataFormat plugin example may be found in `$JSIMHOME/doc/plugins/mydata`.
+
+DataFormat implementations in the JSim source code may be found in classes JSim.data.*Format.
+
+
