@@ -4,3 +4,4 @@ Information for those interested in the technology behind JSim and those who wis
 
 * [Building JSim from source.](https://github.com/NSR-Physiome/JSim/wiki/Building-JSim-from-source)
 * [JSim SBML support.](https://github.com/NSR-Physiome/JSim/wiki/JSim-SBML-support)
+* [JSim plugins](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#jsim-plugin-developers-guide)
