@@ -415,7 +415,8 @@ Advanced page of cmake ('t' toggle between pages):
 * ibNOM.so (NOM.dll)
 * sbml2matlab(.exe) 
 
-**Mac users:** You may have to update the following script (sbml2matlab.sh): 
+**Mac users:** You may have to update the following script (sbml2matlab.sh):
+ 
 `#!/bin/sh`
 
 `# wrapper for sbtranslate`
