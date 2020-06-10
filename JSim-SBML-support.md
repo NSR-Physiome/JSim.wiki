@@ -1,7 +1,7 @@
 # Building SBML libraries and programs for JSim.
 
 ## Introduction and requirements
-JSim version 2.03 and above require the main libraries and java bindings from libSBML, the utility program sbtranslate from the Antimony package, and sbml2matlab program (JSim v2.07 and above) for full functionality. This document describes how to obtain what you need from those packages.
+JSim version 2.03 and above require the main libraries and java bindings from libSBML, the utility program sbtranslate from the Antimony package, and sbml2matlab program (JSim v2.07 and above) for full functionality. This document describes how to obtain what you need from those packages. **Note:** JSim will run fine without these SBML libraries and programs, just no SBML translation functionality.
 
 * [Building SBML libraries from source](https://github.com/NSR-Physiome/JSim/wiki/JSim-SBML-support#building-from-source)
 * [Building SBML translator (sbtranslate) and Antimony library.](https://github.com/NSR-Physiome/JSim/wiki/JSim-SBML-support#building-sbtranslate-antimony)
