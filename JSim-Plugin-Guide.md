@@ -4,7 +4,13 @@
 This document describes how to write JSim plugins, code modules that extend JSim's functionality at run-time. Familiarity with both JSim and Java software engineering is assumed.
 
 Contents:
- * TODO
+ * [Basics](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#plugin-basics)
+ * [Creating a plugin](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#creating-a-plugin)
+ * [Data format plugin](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#dataformat-plugins)
+ * [Graphic plugin](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#graphic-plugins)
+ * [Model easel plugin](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#modeleasel-plugins)
+ * [Optimizer plugin](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#optimizer-plugins)
+ * [Limitations and future plans](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#limitations-and-future-plans)
 
 ## Plugin Basics
 
