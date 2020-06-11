@@ -39,10 +39,10 @@ MP Performance on 4 Tested Platforms:
 `        4               345     235`
 
 `        8               479`
-``
+
 `        16              556`
 
-``
+` `
 `        Single Run Benchmark Results (larger number indicates better performance)`       
 
 `        #processors     altix1  bigbox  baggins gollum`
