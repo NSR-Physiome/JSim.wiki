@@ -32,30 +32,30 @@ MP Performance on 4 Tested Platforms:
 
 `        #processors     altix1  bigbox  baggins gollum`
 
-`        1               100     100     100     100`
+`        1:               100     100     100     100`
 
-`        2               199     158     194     188`
+`        2:               199     158     194     188`
 
-`        4               345     235`
+`        4:               345     235`
 
-`        8               479`
+`        8:               479`
 
-`        16              556`
+`        16:              556`
 
 ` `
 `        Single Run Benchmark Results (larger number indicates better performance)`       
 
 `        #processors     altix1  bigbox  baggins gollum`
 
-`        1               100     100     100     100`
+`        1:               100     100     100     100`
  
-`       2               197     182     184     186`
+`       2:               197     182     184     186`
  
-`       4               376     257`
+`       4:              376     257`
  
-`       8               537`
+`       8:               537`
  
-`       16              651`
+`       16:              651`
 
 Notes for above:
  * Multi-run benchmark was a 16-run "loops" analysis using VS001 model using release 1.6.66.
