@@ -6,3 +6,4 @@ Information for those interested in the technology behind JSim and those who wis
 * [JSim SBML support.](https://github.com/NSR-Physiome/JSim/wiki/JSim-SBML-support)
 * [JSim plugins](https://github.com/NSR-Physiome/JSim/wiki/JSim-Plugin-Guide#jsim-plugin-developers-guide)
 * [JSim code conventions](https://github.com/NSR-Physiome/JSim/wiki/JSim-code-standards#jsim-source-code-standards)
+* [JSim multiprocessor code support](https://github.com/NSR-Physiome/JSim/wiki/JSim-Multiprocessing-Development#jsim-and-multiprocessor-support)
