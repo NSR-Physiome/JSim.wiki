@@ -3,7 +3,7 @@
 ## Introduction
 This document describes coding standards for JSim Java source code. It is intended for those contributing Java source code to the JSim CVS archive. JSim is a large program (currently about 80,000 lines), so ensuring some uniformity of appearance is very helpful to those who must read and understand the code. 
 
-This document will, no doubt, evolve over time. Sun/Oracle has done some nice work on Java conventions [Java code conventions](https://www.oracle.com/java/technologies/javase/codeconventions-introduction.html). I urge readers to consider that document, which is much more complete that this one here. I do differ in some particulars, however. Ultimately, JSim coding conventions will always be some blend of standard conventions and JSim-specific conventions.
+This document will, no doubt, evolve over time. Sun/Oracle has done some nice work on Java conventions ([Java code conventions](https://www.oracle.com/java/technologies/javase/codeconventions-introduction.html)). I urge readers to consider that document, which is much more complete that this one here. I do differ in some particulars, however. Ultimately, JSim coding conventions will always be some blend of standard conventions and JSim-specific conventions.
 
 ## JSim Source Code Conventions
 
